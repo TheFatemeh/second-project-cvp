@@ -28,7 +28,11 @@ T_IMG = 1.0  # each image in the sequence conditions (s)
 T_STEADY = 2.0  # single image in SteadyState (s)
 SNAP_EVERY = 0.05  # store full-network snapshots every 50 ms
 
-OUT = ROOT / "outputs" / "activity"
+# Measurement times chosen in step 6 (src/timing_analysis.py), relative to an image's onset:
+T_EARLY = 0.10  # transient: order effect is largest (~ as big as Mooney-vs-Original)
+T_LATE = 1.00  # settled: network 99 % settled after ~0.7 s, order effect gone
+
+ACT_DIR = OUT = ROOT / "outputs" / "activity"
 
 
 def load_network():
